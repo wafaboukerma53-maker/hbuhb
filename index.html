@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zorrooo - La plateforme pour les avocats en lancement</title>
+    <link rel="icon" type="image/jpeg" href="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/35efd4bf-7e68-4f68-b595-2f300e8197c2">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #0F212F;
+            --color-secondary: #FF395C;
+            --color-accent: #F94748;
+            --color-text: #0F212F;
+            --color-bg-main: #FFFFFF;
+            --color-bg-section: #F8F9FA;
+            --color-light-bg: #E8F1F8;
+            --color-text-light: #666666;
+            --color-border: #E0E0E0;
+            --spacing-lg: 80px;
+            --spacing-md: 60px;
+            --spacing-sm: 40px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Macan', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--color-text);
+            background-color: var(--color-bg-main);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--color-bg-main);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--color-secondary);
+        }
+
+        .nav-cta {
+            background-color: var(--color-secondary);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--color-accent);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 3px;
+            background-color: var(--color-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 20px;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 20px;
+                background-color: var(--color-bg-main);
+                padding: 20px;
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* MAIN CONTENT */
+        main {
+            margin-top: 70px;
+        }
+
+        section {
+            padding: var(--spacing-lg) 40px;
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        section:nth-child(1) { animation-delay: 0.1s; }
+        section:nth-child(2) { animation-delay: 0.2s; }
+        section:nth-child(3) { animation-delay: 0.3s; }
+        section:nth-child(4) { animation-delay: 0.4s; }
+        section:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background-color: var(--color-primary);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-lg) 40px !important;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            line-height: 1.2;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #E0E0E0;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 16px 32px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-primary:hover {
+            background-color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+
+        .cta-mentions {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #B0B0B0;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-mentions span {
+            margin: 0 8px;
+            color: var(--color-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+
+        /* PROBLEM/SOLUTION SECTION */
+        .problem-solution {
+            background-color: var(--color-bg-main);
+        }
+
+        .problem-solution-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .problem-block {
+            padding: 40px;
+            border-radius: 12px;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .problem-block:nth-child(odd) {
+            background-color: var(--color-light-bg);
+        }
+
+        .problem-block:nth-child(even) {
+            background-color: var(--color-bg-section);
+        }
+
+        .problem-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .problem-icon {
+            font-size: 24px;
+        }
+
+        .problem-label.challenge {
+            color: #C7254E;
+        }
+
+        .problem-label.solution {
+            color: #2D6A40;
+        }
+
+        .problem-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--color-text);
+            margin-bottom: 24px;
+        }
+
+        .solution-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-secondary);
+        }
+
+        .rosa-dots {
+            text-align: center;
+            color: var(--color-secondary);
+            font-size: 24px;
+            margin: var(--spacing-md) 0;
+            letter-spacing: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .problem-solution-grid {
+                gap: var(--spacing-sm);
+            }
+
+            .problem-block {
+                padding: 24px;
+            }
+
+            .problem-text {
+                font-size: 15px;
+            }
+        }
+
+        /* FONCTIONNEMENT SECTION */
+        .how-it-works {
+            background-color: var(--color-bg-section);
+        }
+
+        .how-it-works h2 {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: var(--spacing-md);
+        }
+
+        .step-card {
+            background-color: var(--color-bg-main);
+            padding: 40px 24px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--color-border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-secondary);
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--color-text);
+        }
+
+        .step-card p {
+            font-size: 15px;
+            color: var(--color-text-light);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .how-it-works h2 {
+                font-size: 28px;
+            }
+
+            .steps-grid {
+                gap: 24px;
+            }
+
+            .step-card {
+                padding: 24px 16px;
+            }
+        }
+
+        /* CREDIBILITÉ SECTION */
+        .credibility {
+            background-color: var(--color-bg-main);
+        }
+
+        .credibility h2 {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: var(--spacing-md);
+            align-items: center;
+        }
+
+        .partner-logo {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .partner-logo img {
+            max-height: 60px;
+            max-width: 100%;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: filter 0.3s ease, opacity 0.3s ease;
+        }
+
+        .partner-logo:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: var(--spacing-md);
+        }
+
+        .metric {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--color-bg-section);
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+        }
+
+        .metric h3 {
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--color-secondary);
+            margin-bottom: 12px;
+        }
+
+        .metric p {
+            font-size: 14px;
+            color: var(--color-text-light);
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .credibility h2 {
+                font-size: 28px;
+            }
+
+            .partners-grid {
+                gap: 24px;
+            }
+
+            .metrics {
+                gap: 24px;
+            }
+
+            .metric h3 {
+                font-size: 28px;
+            }
+        }
+
+        /* CONVERSION FOOTER SECTION */
+        .conversion-footer {
+            background-color: var(--color-primary);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-lg) 40px !important;
+        }
+
+        .conversion-footer h2 {
+            font-size: 40px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .conversion-footer p {
+            font-size: 16px;
+            color: #E0E0E0;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .cta-final {
+            display: inline-block;
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 16px 32px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            cursor: pointer;
+            border: none;
+            margin-bottom: 60px;
+        }
+
+        .cta-final:hover {
+            background-color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background-color: var(--color-primary);
+            color: #999999;
+            text-align: center;
+            padding: 20px 40px;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .conversion-footer h2 {
+                font-size: 28px;
+            }
+
+            .conversion-footer p {
+                font-size: 14px;
+            }
+        }
+
+        /* RESPONSIVE MOBILE FIRST */
+        @media (max-width: 480px) {
+            section {
+                padding: 50px 20px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .cta-primary, .cta-final {
+                width: 100%;
+                padding: 14px 20px;
+            }
+
+            header {
+                padding: 12px 20px;
+            }
+
+            nav {
+                padding: 16px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .problem-block {
+                padding: 20px;
+            }
+
+            .step-card {
+                padding: 20px 12px;
+            }
+
+            .metric {
+                padding: 20px;
+            }
+        }
+
+        /* SCROLL ANIMATIONS */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .scroll-animate.active {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/35efd4bf-7e68-4f68-b595-2f300e8197c2" alt="Zorrooo logo" class="logo">
+        <nav>
+            <a href="#how">Comment ça marche</a>
+            <a href="#credibility">À propos</a>
+            <a href="#contact" class="nav-cta">Prendre RDV</a>
+        </nav>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Lancez votre activité d'avocat : trouvez vos premiers clients sans démarchage</h1>
+                <p>Zorrooo est la plateforme de mise en relation qui connecte les avocats inscrits à des particuliers qualifiés. Sécurisez votre lancement entrepreneurial dès maintenant.</p>
+                <button class="cta-primary">Planifier un entretien expert (20 min)</button>
+                <div class="cta-mentions">Inscription rapide • Gratuit • <span>100% conforme</span></div>
+            </div>
+        </section>
+
+        <!-- Problem/Solution Section -->
+        <section class="problem-solution">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 40px; margin-bottom: 60px; font-weight: 600;">Lancez votre activité avec une longueur d'avance</h2>
+                <div class="problem-solution-grid">
+                    <div class="problem-block">
+                        <div class="problem-label challenge">
+                            <span class="problem-icon">⭕</span>
+                            <span>Le Défi : L'incertitude du lancement</span>
+                        </div>
+                        <p class="problem-text">Entre les charges fixes et l'interdiction de démarchage direct, les premiers mois représentent un risque financier majeur.</p>
+                        <div class="problem-label solution">
+                            <span class="problem-icon">✓</span>
+                            <span>Notre solution</span>
+                        </div>
+                        <p class="solution-text">Un flux continu de dossiers qualifiés qui viennent directement à vous, dès le premier jour.</p>
+                    </div>
+
+                    <div class="problem-block">
+                        <div class="problem-label challenge">
+                            <span class="problem-icon">⭕</span>
+                            <span>Le Défi : L'invisibilité professionnelle</span>
+                        </div>
+                        <p class="problem-text">Sans réseau établi ni présence web indexée, il est difficile d'exister face aux cabinets déjà installés.</p>
+                        <div class="problem-label solution">
+                            <span class="problem-icon">✓</span>
+                            <span>Notre solution</span>
+                        </div>
+                        <p class="solution-text">Un profil public immédiatement référencé, Votre expertise devient visible pour des clients réels en recherche active.</p>
+                    </div>
+
+                    <div class="problem-block">
+                        <div class="problem-label challenge">
+                            <span class="problem-icon">⭕</span>
+                            <span>Le Défi : La rigueur réglementaire</span>
+                        </div>
+                        <p class="problem-text">Le développement de clientèle est soumis à un cadre réglementaire strict.</p>
+                        <div class="problem-label solution">
+                            <span class="problem-icon">✓</span>
+                            <span>Notre solution</span>
+                        </div>
+                        <p class="solution-text">Une approche 100% conforme, Ce sont les clients qui sollicitent l'avocat, vous laissant une totale liberté sur vos honoraires.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works" id="how">
+            <div class="container">
+                <h2>Comment ça marche ?</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Inscription vérifiée</h3>
+                        <p>Nous vérifions votre statut d'avocat.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Alertes ciblées</h3>
+                        <p>Recevez uniquement les litiges de vos spécialités.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Expertise visible</h3>
+                        <p>Une première analyse publique démontre votre compétence.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3>Mise en relation</h3>
+                        <p>Le client vous choisit, vous fixez vos honoraires en privé.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Credibility Section -->
+        <section class="credibility" id="credibility">
+            <div class="container">
+                <h2>Soutenus par les plus grandes institutions françaises</h2>
+                <div class="partners-grid">
+                    <div class="partner-logo">
+                        <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/ba4f4aaa-2e51-4e7e-9406-1eff6b1ffd1f" alt="L'Escalator - Partenaire de Zorrooo">
+                    </div>
+                </div>
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <p style="font-size: 16px; color: #555;">L'innovation juridique, validée par L'Escalator.</p>
+                </div>
+                <div class="metrics">
+                    <div class="metric">
+                        <h3>600+</h3>
+                        <p>Avocats inscrits</p>
+                    </div>
+                    <div class="metric">
+                        <h3>400+</h3>
+                        <p>Litiges résolus</p>
+                    </div>
+                    <div class="metric">
+                        <h3>&lt;1h</h3>
+                        <p>Temps de réponse moyen</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conversion Footer -->
+        <section class="conversion-footer" id="contact">
+            <div class="container">
+                <h2>Prêt à lancer votre activité d'avocat en toute confiance ?</h2>
+                <p>Rejoignez plus de 600 avocats qui utilisent Zorrooo pour développer leur clientèle de manière conforme et efficace.</p>
+                <button class="cta-final">Planifier un entretien expert (20 min)</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Zorrooo. Tous droits réservés. | <a href="#" style="color: #FF395C;">Mentions légales</a> | <a href="#" style="color: #FF395C;">Politique de confidentialité</a></p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const nav = document.querySelector('nav');
+
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Smooth scroll and navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    nav.classList.remove('active');
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
